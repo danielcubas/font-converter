@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Font Converter — TTF · OTF · WOFF · WOFF2 · EOT</title>
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">Aa</span>
+      <div>
+        <h1>Font Converter</h1>
+        <p>Converta fontes para a web e gere o <code>@font-face</code> pronto.</p>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Etapa 1: upload -->
+    <section class="card">
+      <h2><span class="step">1</span> Envie a fonte</h2>
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="fileInput" accept=".ttf,.otf,.woff,.woff2,.eot" hidden />
+        <div class="dz-inner">
+          <div class="dz-icon">⤓</div>
+          <p class="dz-title">Arraste um arquivo aqui ou <span class="link">clique para escolher</span></p>
+          <p class="dz-sub">TTF · OTF · WOFF · WOFF2 · EOT — até 15 MB</p>
+        </div>
+      </div>
+      <div id="fileMeta" class="file-meta hidden">
+        <span class="badge" id="fmtBadge">—</span>
+        <span id="fileName" class="file-name"></span>
+        <span id="fileSize" class="muted"></span>
+        <button id="clearFile" class="btn-text" type="button">remover</button>
+      </div>
+    </section>
+
+    <!-- Etapa 2: opcoes -->
+    <section class="card" id="optionsCard">
+      <h2><span class="step">2</span> Formatos &amp; @font-face</h2>
+
+      <div class="grid">
+        <fieldset class="formats">
+          <legend>Formatos de saída</legend>
+          <label class="chk"><input type="checkbox" value="woff2" checked /> <b>WOFF2</b> <span class="muted">moderno, menor</span></label>
+          <label class="chk"><input type="checkbox" value="woff" checked /> <b>WOFF</b> <span class="muted">amplo suporte</span></label>
+          <label class="chk"><input type="checkbox" value="ttf" checked /> <b>TTF</b> <span class="muted">desktop/legado</span></label>
+          <label class="chk" id="otfWrap"><input type="checkbox" value="otf" /> <b>OTF</b> <span class="muted" id="otfHint">só p/ origem OpenType-CFF</span></label>
+          <label class="chk"><input type="checkbox" value="eot" /> <b>EOT</b> <span class="muted">IE9 (legado)</span></label>
+        </fieldset>
+
+        <fieldset class="css-opts">
+          <legend>Propriedades do CSS</legend>
+          <label>font-family
+            <input type="text" id="optFamily" placeholder="Minha Fonte" />
+          </label>
+          <div class="row">
+            <label>font-weight
+              <input type="number" id="optWeight" min="1" max="1000" step="100" placeholder="400" />
+            </label>
+            <label>font-style
+              <select id="optStyle">
+                <option value="normal">normal</option>
+                <option value="italic">italic</option>
+              </select>
+            </label>
+          </div>
+          <div class="row">
+            <label>font-display
+              <select id="optDisplay">
+                <option value="swap">swap</option>
+                <option value="auto">auto</option>
+                <option value="block">block</option>
+                <option value="fallback">fallback</option>
+                <option value="optional">optional</option>
+              </select>
+            </label>
+            <label>URL base
+              <input type="text" id="optUrlBase" placeholder="../fonts/" />
+            </label>
+          </div>
+        </fieldset>
+      </div>
+
+      <button id="convertBtn" class="btn-primary" type="button" disabled>Converter</button>
+      <p id="errorMsg" class="error hidden"></p>
+    </section>
+
+    <!-- Etapa 3: resultados -->
+    <section class="card hidden" id="resultsCard">
+      <h2><span class="step">3</span> Resultado</h2>
+
+      <div id="notes" class="notes hidden"></div>
+
+      <div class="results-head">
+        <h3>Arquivos gerados</h3>
+        <a id="zipBtn" class="btn-secondary" href="#" download>⤓ Baixar tudo (.zip)</a>
+      </div>
+      <ul id="fileList" class="file-list"></ul>
+
+      <h3>@font-face</h3>
+      <div class="code-wrap">
+        <button id="copyCss" class="btn-text copy" type="button">Copiar</button>
+        <pre><code id="cssOut"></code></pre>
+      </div>
+
+      <h3>Pré-visualização</h3>
+      <div class="preview-controls">
+        <input type="text" id="previewText" value="A ligeira raposa marrom salta 0123456789" />
+        <label class="size">Tamanho <input type="range" id="previewSize" min="12" max="120" value="48" /></label>
+      </div>
+      <div id="previewBox" class="preview-box">A ligeira raposa marrom salta 0123456789</div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Roda 100% local. Nenhuma fonte sai da sua máquina.</p>
+  </footer>
+
+  <script src="/app.js"></script>
+</body>
+</html>
